@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/schemapulse-x402",
+  "title": "SchemaPulse x402",
+  "description": "Zero-API-key Web-to-JSON schema extractor, HTML table/JSON-LD parser & scraper codegen via MCP.",
+  "websiteUrl": "https://schemapulse.psyverse.fun",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/schemapulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://schemapulse.psyverse.fun/mcp"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "schemapulse-x402",
+  "version": "1.0.0",
+  "description": "Deterministic Web-to-JSON Schema Extractor, HTML Table/JSON-LD Parser & Tailored Scraper Generator ($0.01/$0.50 Base USDC x402, MCP & $19 Kit).",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "schemapulse-x402": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "web-scraping",
+    "json-ld",
+    "html-to-json",
+    "structured-extraction",
+    "firecrawl-alternative",
+    "table-parser",
+    "x402",
+    "mcp",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
