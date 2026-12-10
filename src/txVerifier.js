@@ -90,6 +90,33 @@ export function getKitManifest() {
   };
 }
 
+/**
+ * Free 2-file runnable SSRF fetcher sample ZIP so visitors can inspect code quality before buying.
+ */
+export function buildSampleKitZipBuffer() {
+  const kitFiles = buildKitFiles();
+  const ssrfFile = kitFiles.find((f) => f.name === "ssrf-fetch.mjs");
+  const sampleFiles = [
+    {
+      name: "README-SAMPLE.md",
+      content: `# SchemaPulse Free SSRF Guard Sample (1 of 8 files)
+
+Run with Node 20+ (zero external dependencies):
+
+\`\`\`js
+import { safePublicFetch } from "./ssrf-fetch.mjs";
+const res = await safePublicFetch("https://sovereign-ai.psyverse.fun");
+console.log(res.status, res.html.length);
+\`\`\`
+
+Unlock all 8 production files (JSON-LD parser, HTML Table-to-JSON, presets, token calculator, TypeScript types, scraper codegen) for $19 at https://schemapulse.psyverse.fun/#kit or get all 28 kits for $59 at https://sovereign-ai.psyverse.fun/
+`,
+    },
+    ...(ssrfFile ? [ssrfFile] : []),
+  ];
+  return buildZipBuffer(sampleFiles, "schemapulse-ssrf-sample/");
+}
+
 export function isValidTxHash(hash) {
   return typeof hash === "string" && /^0x[0-9a-fA-F]{64}$/.test(hash.trim());
 }

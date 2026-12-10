@@ -24,7 +24,13 @@ import {
   fetchAndExtractUrl,
   validateExtractInput,
 } from "./schemaEngine.js";
-import { buildZipBuffer, getKitManifest, verifyOnChainStablecoinOrder, verifyOrderToken } from "./txVerifier.js";
+import {
+  buildSampleKitZipBuffer,
+  buildZipBuffer,
+  getKitManifest,
+  verifyOnChainStablecoinOrder,
+  verifyOrderToken,
+} from "./txVerifier.js";
 import { verifyAndSettleX402 } from "./x402.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -117,6 +123,18 @@ export async function routeRequest(req, res, deps = {}) {
   }
   if (pathname === "/api/kit-manifest" && method === "GET") {
     return sendJson(res, 200, { ok: true, ...getKitManifest() }, {}, isHead);
+  }
+  if (pathname === "/api/sample-kit" && method === "GET") {
+    const zipBuf = buildSampleKitZipBuffer();
+    res.writeHead(
+      200,
+      corsHeaders({
+        "Content-Type": "application/zip",
+        "Content-Disposition": 'attachment; filename="schemapulse-ssrf-sample-v1.0.zip"',
+        "Content-Length": String(zipBuf.length),
+      })
+    );
+    return res.end(isHead ? undefined : zipBuf);
   }
   if (pathname === "/api/sample/extract" && method === "GET") {
     const sample = extractStructuredFromHtml({

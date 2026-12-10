@@ -14,6 +14,7 @@ import {
   SERVICE_NAME,
   TRACKER_SCRIPT,
 } from "./config.js";
+import { getKitManifest } from "./txVerifier.js";
 
 function esc(str = "") {
   return String(str)
@@ -191,6 +192,7 @@ const SHARED_STYLES = `
 `;
 
 export function renderHomePage() {
+  const manifest = getKitManifest();
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -299,9 +301,13 @@ export function renderHomePage() {
     <section id="kit" class="card">
       <h2>$19 Production Extraction Source Kit (Zero Dependencies)</h2>
       <p style="font-size:14px;color:#cbd5e1;">
-        Ship your own SSRF-safe HTML-to-JSON, table-to-JSON, JSON-LD, and scraper-codegen pipeline in 8 audited files (<code>schemapulse-extraction-kit-v1.0.zip</code>).
+        Ship your own SSRF-safe HTML-to-JSON, table-to-JSON, JSON-LD, and scraper-codegen pipeline in ${manifest.totalFiles} audited files (<code>schemapulse-extraction-kit-v1.0.zip</code>).
         Pay <strong>$19 USDC or USDT</strong> on Base, Arbitrum, Polygon, Ethereum, or Optimism to <code>${PAY_TO_ADDRESS}</code> (<code>gewenbo.eth</code>) and unlock instantly below — or grab all 28 kits in the <a href="${HUB_URL}">$59 Sovereign AI Bundle (save $623)</a>.
       </p>
+      <details style="margin:10px 0 14px;">
+        <summary style="cursor:pointer;color:#38bdf8;font-weight:600;">Inspect included ${manifest.totalFiles} production files (${manifest.totalLines} lines · 0 external npm deps)</summary>
+        <pre style="margin-top:10px;">${esc(manifest.files.map((f) => `${f.path} (${f.lines} lines, ${f.bytes} B)`).join("\n"))}</pre>
+      </details>
       <div class="grid" style="margin:10px 0 14px;">
         <div>
           <label for="txChain">Settlement Chain</label>
@@ -320,6 +326,7 @@ export function renderHomePage() {
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button id="verifyTxBtn" type="button">Verify Tx &amp; Unlock ZIP</button>
+        <a class="btn sec" href="/api/sample-kit">Download Free SSRF Sample ZIP</a>
         <a class="btn sec" href="${PAYPAL_URL}" target="_blank" rel="noopener noreferrer">Pay $19 via PayPal</a>
         <a class="btn sec" href="${PAYMENT_PORTAL}" target="_blank" rel="noopener noreferrer">WeChat / Alipay / ENS</a>
         <a class="btn sec" href="${HUB_URL}">All-28-Kit $59 Bundle</a>

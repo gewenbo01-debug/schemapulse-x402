@@ -103,9 +103,18 @@ async function testHttpAndX402AndMcp() {
     const html = await home.text();
     assert.ok(html.includes("dashboard.psyverse.fun/tracker.js"));
     assert.ok(html.includes("glama.ai/mcp/connectors/io.github.gewenbo01-debug/schemapulse-x402"));
+    assert.ok(html.includes("Inspect included 8 production files"));
+    assert.ok(html.includes("/api/sample-kit"));
 
     const headHome = await fetch(`${base}/`, { method: "HEAD" });
     assert.equal(headHome.status, 200);
+
+    const sampleZipRes = await fetch(`${base}/api/sample-kit`);
+    assert.equal(sampleZipRes.status, 200);
+    const sampleZipBuf = Buffer.from(await sampleZipRes.arrayBuffer());
+    assert.equal(sampleZipBuf.slice(0, 2).toString("utf8"), "PK");
+    const sampleZipHead = await fetch(`${base}/api/sample-kit`, { method: "HEAD" });
+    assert.equal(sampleZipHead.status, 200);
 
     const sample = await (await fetch(`${base}/api/sample/extract`)).json();
     assert.equal(sample.ok, true);
