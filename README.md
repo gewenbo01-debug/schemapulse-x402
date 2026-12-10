@@ -2,6 +2,8 @@
 
 Zero-API-key deterministic **Web-to-JSON Schema Extractor**, **HTML Table Parser**, **Token-Savings Telemetry**, and **Tailored Scraper Codegen** via **Remote MCP**, **CLI (`stdio`)**, **x402 Base USDC**, and **$19 Source Kit**.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-schemapulse-x402-841a2bd8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-schemapulse-x402-841a2bd8)
+
 ## Links
 - **Live App:** [schemapulse.psyverse.fun](https://schemapulse.psyverse.fun)
 - **All-in-One Bundle:** [sovereign-ai.psyverse.fun](https://sovereign-ai.psyverse.fun)
