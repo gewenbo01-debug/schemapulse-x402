@@ -101,16 +101,20 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-dependency SSRF-safe Web-to-JSON Schema Extractor, HTML Table Parser, Token-Savings Telemetry & Scraper Codegen API.",
+      "x-guidance":
+        "Use FREE GET /api/inspect or /api/sample/extract first. Use PAID GET/POST /api/extract-json ($0.01) or /api/extractor-pack ($0.50) via Base USDC x402.",
+      contact: { name: "GeWenbo (gewenbo.eth)", url: "https://psyverse.fun/payment" },
     },
     servers: [{ url: baseUrl }],
     paths: {
-      "/api/health": { get: { summary: "Health check", responses: { 200: { description: "Healthy" } } } },
+      "/api/health": { get: { summary: "Health check", security: [], responses: { 200: { description: "Healthy" } } } },
       "/api/sample/extract": {
-        get: { summary: "Free calibrated extraction sample (JSON-LD + table + pricing)", responses: { 200: { description: "JSON payload" } } },
+        get: { summary: "Free calibrated extraction sample (JSON-LD + table + pricing)", security: [], responses: { 200: { description: "JSON payload" } } },
       },
       "/api/inspect": {
         get: {
           summary: "Free live SSRF-safe structured JSON & table inspection",
+          security: [],
           parameters: [
             { name: "url", in: "query", schema: { type: "string", format: "uri" } },
             { name: "preset", in: "query", schema: { type: "string", default: "auto" } },
@@ -122,6 +126,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/extract-json": {
         get: {
           summary: "Paid ($0.01 Base USDC x402) Full Web-to-JSON Schema, JSON-LD, Table & Token-Savings Extraction",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
           parameters: [
             { name: "url", in: "query", schema: { type: "string", format: "uri" } },
             { name: "preset", in: "query", schema: { type: "string", default: "auto" } },
@@ -134,6 +142,14 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
         post: {
           summary: "Paid ($0.01 Base USDC x402) Full Web-to-JSON Schema Extraction (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.01", currency: "USD" },
+          },
+          requestBody: {
+            required: true,
+            content: { "application/json": { schema: { type: "object", required: ["url"], properties: { url: { type: "string", format: "uri" }, preset: { type: "string", default: "auto" }, fields: { type: "string" } } } } },
+          },
           responses: {
             200: { description: "Full structured JSON extraction" },
             402: { description: "x402 Payment Required ($0.01 Base USDC)" },
@@ -143,6 +159,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       "/api/extractor-pack": {
         get: {
           summary: "Paid ($0.50 Base USDC x402) Instant Tailored Node.js + Python Scraper Code & JSON Schema Pack",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.5", currency: "USD" },
+          },
           parameters: [
             { name: "url", in: "query", schema: { type: "string", format: "uri" } },
             { name: "preset", in: "query", schema: { type: "string", default: "auto" } },
@@ -154,6 +174,14 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
         post: {
           summary: "Paid ($0.50 Base USDC x402) Instant Tailored Scraper Code Pack (POST)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.5", currency: "USD" },
+          },
+          requestBody: {
+            required: true,
+            content: { "application/json": { schema: { type: "object", required: ["url"], properties: { url: { type: "string", format: "uri" }, preset: { type: "string", default: "auto" } } } } },
+          },
           responses: {
             200: { description: "Tailored scraper source pack" },
             402: { description: "x402 Payment Required ($0.50 Base USDC)" },
@@ -161,13 +189,13 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         },
       },
       "/api/kit-manifest": {
-        get: { summary: "Inspect $19 SchemaPulse Extraction Kit v1.0 file manifest", responses: { 200: { description: "Manifest JSON" } } },
+        get: { summary: "Inspect $19 SchemaPulse Extraction Kit v1.0 file manifest", security: [], responses: { 200: { description: "Manifest JSON" } } },
       },
       "/api/verify-tx": {
-        post: { summary: "Verify 5-chain USDC/USDT tx hash to unlock $19 Extraction Kit ZIP", responses: { 200: { description: "License token and download URL" } } },
+        post: { summary: "Verify 5-chain USDC/USDT tx hash to unlock $19 Extraction Kit ZIP", security: [], responses: { 200: { description: "License token and download URL" } } },
       },
       "/mcp": {
-        post: { summary: "Streamable HTTP MCP server (4 read-only annotated tools)", responses: { 200: { description: "JSON-RPC response" } } },
+        post: { summary: "Streamable HTTP MCP server (4 read-only annotated tools)", security: [], responses: { 200: { description: "JSON-RPC response" } } },
       },
     },
   };
